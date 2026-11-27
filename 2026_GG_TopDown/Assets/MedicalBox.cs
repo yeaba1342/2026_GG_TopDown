@@ -7,10 +7,6 @@ public class MedicalBoxReceiver : MonoBehaviour
 
     public void GetMedicalBox()
     {
-        if (inventory != null)
-        {
-            inventory.AddMedicalBox();
-        }
 
         if (medicalBoxObject != null)
         {

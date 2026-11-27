@@ -14,9 +14,6 @@ public class Inventory : MonoBehaviour
     public TMP_Text gearText;
     public GameObject gearObject;
 
-    // 라이프
-    public int lives = 3;
-    public TMP_Text lifeText;
 
     // 아이템 목록
     public List<string> items = new List<string>();
@@ -36,8 +33,6 @@ public class Inventory : MonoBehaviour
         if (gearText != null)
             gearText.text = "톱니바퀴 " + gears;
 
-        if (lifeText != null)
-            lifeText.text = "목숨 " + lives;
     }
 
     // 열쇠 획득
@@ -86,13 +81,4 @@ public class Inventory : MonoBehaviour
         return true;
     }
 
-    // 메디컬 박스 획득
-    public void AddMedicalBox()
-    {
-        lives++;
-
-        UpdateUI();
-
-        Debug.Log("라이프 1개 획득!");
-    }
 }
