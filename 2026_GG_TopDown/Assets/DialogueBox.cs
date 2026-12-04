@@ -59,8 +59,14 @@ public class DialogueBox : MonoBehaviour
     {
         index += 1;
         if (index < current.lines.Length) { ShowLine(); }
-        else { Close(); }
+        else
+        {
+            Talk ended = current;
+            Close();
+            ended.onEnd.Invoke();
+        }
     }
+
     void ShowChoices()
     {
         choosing = true;
@@ -68,6 +74,7 @@ public class DialogueBox : MonoBehaviour
         choiceText2.text = "2. " + current.choice2;
         choicePanel.SetActive(true);
     }
+
     void Choose(int number)
     {
         Talk chosen = current;

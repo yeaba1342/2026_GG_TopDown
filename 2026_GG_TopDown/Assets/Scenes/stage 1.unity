@@ -14097,6 +14097,9 @@ MonoBehaviour:
   onChoice2:
     m_PersistentCalls:
       m_Calls: []
+  onEnd:
+    m_PersistentCalls:
+      m_Calls: []
   prompt: {fileID: 1384942704}
   dialogueBox: {fileID: 515966065}
   showPrompt: 1
@@ -14390,7 +14393,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 3
   m_MaskInteraction: 0
   m_Sprite: {fileID: -3767911791555838559, guid: 9ffb94b071bff4743b005b40d22ba9ff, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -14418,6 +14421,7 @@ Transform:
   - {fileID: 482254953}
   - {fileID: 1653924308}
   - {fileID: 562868071}
+  - {fileID: 190307010}
   m_Father: {fileID: 547565791}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &46953198
@@ -14469,13 +14473,13 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
+      - m_Target: {fileID: 46953198}
+        m_TargetAssemblyTypeName: Talk, Assembly-CSharp
+        m_MethodName: ChangeTo
+        m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgument: {fileID: 190307009}
+          m_ObjectArgumentAssemblyTypeName: Talk, Assembly-CSharp
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -14496,6 +14500,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  onEnd:
+    m_PersistentCalls:
+      m_Calls: []
   prompt: {fileID: 562868070}
   dialogueBox: {fileID: 515966065}
   showPrompt: 1
@@ -14624,7 +14631,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: 0, y: 40}
-  m_SizeDelta: {x: -80, y: 260}
+  m_SizeDelta: {x: -80, y: 300}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &55540457
 MonoBehaviour:
@@ -14639,7 +14646,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.8235294}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.9411765}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -15348,6 +15355,74 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 167236686}
   m_CullTransparentMesh: 1
+--- !u!1 &190307008
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 190307010}
+  - component: {fileID: 190307009}
+  m_Layer: 0
+  m_Name: Elder_After
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &190307009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 190307008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec27c5c2bff09c24da010651170e69c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Talk
+  lines:
+  - speaker: "\uB098"
+    text: "\uADFC\uB370 \uC5F4\uC1E0\uB294 \uC5B4\uB514\uC11C \uCC3E\uC544?\t"
+    portrait: {fileID: 0}
+  - speaker: "\uC774\uC0C1\uADFC"
+    text: "\uC544\uB9C8 \uC544\uB798\uCABD \uBC29\uC5D0 \uC788\uC744\uAC70\uC57C!"
+    portrait: {fileID: 0}
+  - speaker: "\uB098"
+    text: "\uC544\uB9C8..? \uC77C\uB2E8 \uC54C\uACA0\uC5B4. "
+    portrait: {fileID: 0}
+  choice1: 
+  choice2: 
+  onChoice1:
+    m_PersistentCalls:
+      m_Calls: []
+  onChoice2:
+    m_PersistentCalls:
+      m_Calls: []
+  onEnd:
+    m_PersistentCalls:
+      m_Calls: []
+  prompt: {fileID: 0}
+  dialogueBox: {fileID: 515966065}
+  showPrompt: 1
+--- !u!4 &190307010
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 190307008}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 8.77819, y: -1.3231599, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 46953197}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &214641904
 GameObject:
   m_ObjectHideFlags: 0
@@ -15423,6 +15498,9 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   onChoice2:
+    m_PersistentCalls:
+      m_Calls: []
+  onEnd:
     m_PersistentCalls:
       m_Calls: []
   prompt: {fileID: 394557445}
@@ -15799,6 +15877,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   onChoice2:
+    m_PersistentCalls:
+      m_Calls: []
+  onEnd:
     m_PersistentCalls:
       m_Calls: []
   prompt: {fileID: 669109854}
@@ -16214,7 +16295,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 3
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5010290376513616711, guid: a73a19ae7adfff1429d1e174d22f8b39, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -16316,6 +16397,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   onChoice2:
+    m_PersistentCalls:
+      m_Calls: []
+  onEnd:
     m_PersistentCalls:
       m_Calls: []
   prompt: {fileID: 0}
@@ -17107,6 +17191,9 @@ MonoBehaviour:
   onChoice2:
     m_PersistentCalls:
       m_Calls: []
+  onEnd:
+    m_PersistentCalls:
+      m_Calls: []
   prompt: {fileID: 0}
   dialogueBox: {fileID: 515966065}
   showPrompt: 1
@@ -17159,8 +17246,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -25}
-  m_SizeDelta: {x: -60, y: -110}
+  m_AnchoredPosition: {x: 0, y: -40}
+  m_SizeDelta: {x: -100, y: -140}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &506597266
 MonoBehaviour:
@@ -17382,6 +17469,9 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   onChoice2:
+    m_PersistentCalls:
+      m_Calls: []
+  onEnd:
     m_PersistentCalls:
       m_Calls: []
   prompt: {fileID: 1810463753}
@@ -17625,13 +17715,15 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 423376872}
+  - {fileID: 1096991461}
+  - {fileID: 1056438519}
   - {fileID: 225265100}
   - {fileID: 846899032}
   - {fileID: 55540456}
   - {fileID: 167236687}
   - {fileID: 2082491501}
   - {fileID: 1109767837}
-  - {fileID: 1096991461}
+  - {fileID: 1399797142}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -18053,6 +18145,9 @@ MonoBehaviour:
   onChoice2:
     m_PersistentCalls:
       m_Calls: []
+  onEnd:
+    m_PersistentCalls:
+      m_Calls: []
   prompt: {fileID: 515966060}
   dialogueBox: {fileID: 515966065}
   showPrompt: 1
@@ -18301,6 +18396,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   onChoice2:
+    m_PersistentCalls:
+      m_Calls: []
+  onEnd:
     m_PersistentCalls:
       m_Calls: []
   prompt: {fileID: 515966060}
@@ -18605,6 +18703,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   onChoice2:
+    m_PersistentCalls:
+      m_Calls: []
+  onEnd:
     m_PersistentCalls:
       m_Calls: []
   prompt: {fileID: 1556624072}
@@ -18975,6 +19076,9 @@ MonoBehaviour:
   onChoice2:
     m_PersistentCalls:
       m_Calls: []
+  onEnd:
+    m_PersistentCalls:
+      m_Calls: []
   prompt: {fileID: 532926235}
   dialogueBox: {fileID: 515966065}
   showPrompt: 1
@@ -19196,6 +19300,9 @@ MonoBehaviour:
   onChoice2:
     m_PersistentCalls:
       m_Calls: []
+  onEnd:
+    m_PersistentCalls:
+      m_Calls: []
   prompt: {fileID: 515966060}
   dialogueBox: {fileID: 515966065}
   showPrompt: 1
@@ -19409,6 +19516,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   onChoice2:
+    m_PersistentCalls:
+      m_Calls: []
+  onEnd:
     m_PersistentCalls:
       m_Calls: []
   prompt: {fileID: 515966060}
@@ -19841,7 +19951,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 3
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5010290376513616711, guid: a73a19ae7adfff1429d1e174d22f8b39, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -20310,6 +20420,99 @@ Transform:
   m_Children: []
   m_Father: {fileID: 371935601}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &977976139
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 977976142}
+  - component: {fileID: 977976141}
+  - component: {fileID: 977976140}
+  m_Layer: 0
+  m_Name: Exit
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &977976140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 977976139}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaf7ec54cd37b7642b505c54eb41e1d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneMove
+  sceneName: stage 2
+  resetData: 0
+--- !u!61 &977976141
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 977976139}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1, y: 1}
+  m_EdgeRadius: 0
+--- !u!4 &977976142
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 977976139}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -87.48, y: -3.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &981920885
 GameObject:
   m_ObjectHideFlags: 0
@@ -20482,6 +20685,9 @@ MonoBehaviour:
   onChoice2:
     m_PersistentCalls:
       m_Calls: []
+  onEnd:
+    m_PersistentCalls:
+      m_Calls: []
   prompt: {fileID: 2139128229}
   dialogueBox: {fileID: 515966065}
   showPrompt: 1
@@ -20614,7 +20820,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 7
+  m_SortingOrder: 3
   m_MaskInteraction: 0
   m_Sprite: {fileID: 8644841782536388109, guid: 6d9b8b36bed083d4dad472d55da86222, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -20768,6 +20974,81 @@ Transform:
   - {fileID: 1232445475}
   m_Father: {fileID: 1882838310}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1056438518
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1056438519}
+  - component: {fileID: 1056438521}
+  - component: {fileID: 1056438520}
+  m_Layer: 5
+  m_Name: HudPanel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1056438519
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1056438518}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 515966064}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 169.4, y: -172.9}
+  m_SizeDelta: {x: 298.7, y: 304.4}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1056438520
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1056438518}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.84313726}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1056438521
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1056438518}
+  m_CullTransparentMesh: 1
 --- !u!1 &1081910127
 GameObject:
   m_ObjectHideFlags: 0
@@ -21063,6 +21344,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   onChoice2:
+    m_PersistentCalls:
+      m_Calls: []
+  onEnd:
     m_PersistentCalls:
       m_Calls: []
   prompt: {fileID: 0}
@@ -21525,6 +21809,9 @@ MonoBehaviour:
   onChoice2:
     m_PersistentCalls:
       m_Calls: []
+  onEnd:
+    m_PersistentCalls:
+      m_Calls: []
   prompt: {fileID: 515966060}
   dialogueBox: {fileID: 515966065}
   showPrompt: 1
@@ -21678,6 +21965,81 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &1399797141
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1399797142}
+  - component: {fileID: 1399797144}
+  - component: {fileID: 1399797143}
+  m_Layer: 5
+  m_Name: gear
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &1399797142
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1399797141}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 515966064}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 909, y: 490}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1399797143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1399797141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: -7968582897747660167, guid: ceacf9602a0c5d24d91686a8d039799e, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1399797144
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1399797141}
+  m_CullTransparentMesh: 1
 --- !u!1 &1406816539
 GameObject:
   m_ObjectHideFlags: 0
@@ -21875,6 +22237,9 @@ MonoBehaviour:
   onChoice2:
     m_PersistentCalls:
       m_Calls: []
+  onEnd:
+    m_PersistentCalls:
+      m_Calls: []
   prompt: {fileID: 0}
   dialogueBox: {fileID: 515966065}
   showPrompt: 1
@@ -22011,7 +22376,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 3
   m_MaskInteraction: 0
   m_Sprite: {fileID: -855298285791758126, guid: 7526d1451ecf32e4c8c4df4c338494df, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -22400,6 +22765,9 @@ MonoBehaviour:
   onChoice2:
     m_PersistentCalls:
       m_Calls: []
+  onEnd:
+    m_PersistentCalls:
+      m_Calls: []
   prompt: {fileID: 981920885}
   dialogueBox: {fileID: 515966065}
   showPrompt: 1
@@ -22705,6 +23073,9 @@ MonoBehaviour:
   onChoice2:
     m_PersistentCalls:
       m_Calls: []
+  onEnd:
+    m_PersistentCalls:
+      m_Calls: []
   prompt: {fileID: 794779149}
   dialogueBox: {fileID: 515966065}
   showPrompt: 1
@@ -22837,7 +23208,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 3
   m_MaskInteraction: 0
   m_Sprite: {fileID: -6229286281426336304, guid: a2f52a5bc96c90449a0b6c22ae7dfb15, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -23534,7 +23905,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 3
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5010290376513616711, guid: a73a19ae7adfff1429d1e174d22f8b39, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -23648,6 +24019,9 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   onChoice2:
+    m_PersistentCalls:
+      m_Calls: []
+  onEnd:
     m_PersistentCalls:
       m_Calls: []
   prompt: {fileID: 1776634057}
@@ -23943,6 +24317,9 @@ MonoBehaviour:
   onChoice2:
     m_PersistentCalls:
       m_Calls: []
+  onEnd:
+    m_PersistentCalls:
+      m_Calls: []
   prompt: {fileID: 0}
   dialogueBox: {fileID: 515966065}
   showPrompt: 1
@@ -24197,6 +24574,9 @@ MonoBehaviour:
   onChoice2:
     m_PersistentCalls:
       m_Calls: []
+  onEnd:
+    m_PersistentCalls:
+      m_Calls: []
   prompt: {fileID: 0}
   dialogueBox: {fileID: 515966065}
   showPrompt: 1
@@ -24419,6 +24799,9 @@ MonoBehaviour:
   onChoice2:
     m_PersistentCalls:
       m_Calls: []
+  onEnd:
+    m_PersistentCalls:
+      m_Calls: []
   prompt: {fileID: 2043493746}
   dialogueBox: {fileID: 515966065}
   showPrompt: 1
@@ -24477,6 +24860,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   onChoice2:
+    m_PersistentCalls:
+      m_Calls: []
+  onEnd:
     m_PersistentCalls:
       m_Calls: []
   prompt: {fileID: 515966060}
@@ -24873,6 +25259,9 @@ MonoBehaviour:
   onChoice2:
     m_PersistentCalls:
       m_Calls: []
+  onEnd:
+    m_PersistentCalls:
+      m_Calls: []
   prompt: {fileID: 1526213200}
   dialogueBox: {fileID: 515966065}
   showPrompt: 1
@@ -25255,7 +25644,22 @@ MonoBehaviour:
           m_StringArgument: Add Gear
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1399797141}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Add Gear
+          m_BoolArgument: 1
+        m_CallState: 2
   onChoice2:
+    m_PersistentCalls:
+      m_Calls: []
+  onEnd:
     m_PersistentCalls:
       m_Calls: []
   prompt: {fileID: 1643240070}
@@ -25589,6 +25993,9 @@ MonoBehaviour:
   onChoice2:
     m_PersistentCalls:
       m_Calls: []
+  onEnd:
+    m_PersistentCalls:
+      m_Calls: []
   prompt: {fileID: 0}
   dialogueBox: {fileID: 515966065}
   showPrompt: 1
@@ -25649,6 +26056,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   onChoice2:
+    m_PersistentCalls:
+      m_Calls: []
+  onEnd:
     m_PersistentCalls:
       m_Calls: []
   prompt: {fileID: 403245337}
@@ -26023,8 +26433,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 32
-  m_fontSizeBase: 32
+  m_fontSize: 40
+  m_fontSizeBase: 40
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -26463,7 +26873,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 3
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5010290376513616711, guid: a73a19ae7adfff1429d1e174d22f8b39, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -26574,6 +26984,9 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   onChoice2:
+    m_PersistentCalls:
+      m_Calls: []
+  onEnd:
     m_PersistentCalls:
       m_Calls: []
   prompt: {fileID: 84785115}
@@ -26776,6 +27189,9 @@ MonoBehaviour:
   onChoice2:
     m_PersistentCalls:
       m_Calls: []
+  onEnd:
+    m_PersistentCalls:
+      m_Calls: []
   prompt: {fileID: 2028533268}
   dialogueBox: {fileID: 515966065}
   showPrompt: 1
@@ -26908,7 +27324,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 3
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1740419853170471503, guid: 601cf066ddd6c0042b2a516d15e57700, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -27579,7 +27995,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 3
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5010290376513616711, guid: a73a19ae7adfff1429d1e174d22f8b39, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -27681,6 +28097,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   onChoice2:
+    m_PersistentCalls:
+      m_Calls: []
+  onEnd:
     m_PersistentCalls:
       m_Calls: []
   prompt: {fileID: 515966060}
@@ -27908,6 +28327,9 @@ MonoBehaviour:
   onChoice2:
     m_PersistentCalls:
       m_Calls: []
+  onEnd:
+    m_PersistentCalls:
+      m_Calls: []
   prompt: {fileID: 515966060}
   dialogueBox: {fileID: 515966065}
   showPrompt: 1
@@ -28058,6 +28480,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   onChoice2:
+    m_PersistentCalls:
+      m_Calls: []
+  onEnd:
     m_PersistentCalls:
       m_Calls: []
   prompt: {fileID: 1942730047}
@@ -78997,7 +79422,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2082491501
 RectTransform:
   m_ObjectHideFlags: 0
@@ -79796,6 +80221,9 @@ MonoBehaviour:
   onChoice2:
     m_PersistentCalls:
       m_Calls: []
+  onEnd:
+    m_PersistentCalls:
+      m_Calls: []
   prompt: {fileID: 515966060}
   dialogueBox: {fileID: 515966065}
   showPrompt: 1
@@ -79890,3 +80318,4 @@ SceneRoots:
   - {fileID: 1614464124}
   - {fileID: 845463918}
   - {fileID: 1817974658}
+  - {fileID: 977976142}

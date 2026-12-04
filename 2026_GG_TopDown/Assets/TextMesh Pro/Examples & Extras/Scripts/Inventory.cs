@@ -21,10 +21,12 @@ public class Inventory : MonoBehaviour
     // 처음 화면 표시
     void Start()
     {
+        GameData.keys = keys;
         UpdateUI();
     }
 
     // UI 업데이트
+
     void UpdateUI()
     {
         if (keyText != null)
