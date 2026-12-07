@@ -5,8 +5,9 @@ public static class GameData
     public static int hp = 10;
     public static int attack = 2;
     public static int potions = 0;
+    public static int keys = 0;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void Init() { Reset(); }
+    static void Init() { Reset(); keys = 0; }
     public static void Reset()
     {
         maxHp = 10;
