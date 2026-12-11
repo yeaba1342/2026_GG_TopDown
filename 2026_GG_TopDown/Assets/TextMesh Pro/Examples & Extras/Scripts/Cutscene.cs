@@ -11,14 +11,16 @@ public class Cutscene : MonoBehaviour
     public TMP_Text bodyText;
     public string nextScene;
     private int index = 0;
+
+    bool isShown = false;
     void Start()
     {
         Time.timeScale = 1f;
-        Show();
+        Invoke("Show", 2f);
     }
     void Update()
     {
-        if (Keyboard.current.eKey.wasPressedThisFrame)
+        if (Keyboard.current.eKey.wasPressedThisFrame && isShown)
         {
             index += 1;
             if (index < lines.Length) { Show(); }
@@ -27,6 +29,10 @@ public class Cutscene : MonoBehaviour
     }
     void Show()
     {
+        if (!isShown)
+            isShown = true;
+
+
         nameText.text = lines[index].speaker;
         bodyText.text = lines[index].text;
         if (lines[index].portrait != null)

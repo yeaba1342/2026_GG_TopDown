@@ -1,10 +1,10 @@
-
 using UnityEngine;
 
 public class GearReceiver : MonoBehaviour
 {
     public Inventory inventory;
     public GameObject ironGate;
+    public GameObject gearIconUI; // Canvas 아래 gear UI 오브젝트 연결
 
     public void InsertGear()
     {
@@ -16,8 +16,13 @@ public class GearReceiver : MonoBehaviour
 
         if (inventory.UseGear())
         {
-            Destroy(ironGate);
-            Debug.Log("철창이 열렸어!");
+            if (gearIconUI.activeSelf)
+            {
+                gearIconUI.SetActive(false);
+                Destroy(ironGate);
+                Debug.Log("철창이 열렸어!");
+            }
+
         }
     }
 }
